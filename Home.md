@@ -3,9 +3,10 @@
 
 1. [What is Aye Aye Api?](#what-is-aye-aye-api)
 2. [How can Aye Aye help you?](#how-can-aye-aye-help-you)
-3. Getting started
-    1. Pre-requisites
-    2. Installation
+3. [Getting started](https://github.com/AyeAyeApi/Api/wiki/Getting-Started)
+    1. [Pre-requisites](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#pre-requisites)
+    2. [Installation](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#installation)
+    3. Hello World
 4. Core documentation
     1. Controllers
     2. Self Documentation
