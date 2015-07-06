@@ -1,5 +1,4 @@
 # Aye Aye Api
-### RESTful API's done easy
 
 1. [What is Aye Aye Api?](#what-is-aye-aye-api)
 2. [How can Aye Aye help you?](#how-can-aye-aye-help-you)
