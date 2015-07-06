@@ -1,5 +1,9 @@
 # Getting Started with Aye Aye
 
+1. [Pre-requisites](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#pre-requisites)
+2. [Installation](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#installation)
+3. [Hello World](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#hello-world)
+
 ## Pre-requisites
 
 You will require:
