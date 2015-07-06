@@ -26,7 +26,7 @@ php -r "readfile('https://getcomposer.org/installer');" | php # Install composer
 If you've already started a composer project and want to add Aye Aye to it, then you can add it like this:
 
 ```bash
-./composer.phat require "ayeaye/api ^1.0.0@beta"
+./composer.phar require "ayeaye/api ^1.0.0@beta"
 ```
 
 ## Hello World
