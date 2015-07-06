@@ -7,7 +7,7 @@
 * [Installation](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#installation)
 * [Hello World](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#hello-world)
 
-Core documentation
+[Core documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation)
 * Controllers
 * Self Documentation
 * Formatters
