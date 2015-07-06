@@ -24,3 +24,61 @@ If you've already started a composer project and want to add Aye Aye to it, then
 ```bash
 ./composer.phat require "ayeaye/api ^1.0.0@beta"
 ```
+
+## Hello World
+
+Aye Aye works through a tree of controllers. You start with an initial controller, and this may branch to further controllers, or it might have endpoints (or both). This example uses a single controller with a single endpoint.
+
+We'll start by creating a file called `HelloWorldController.php`
+
+```php
+<?php
+// HelloWorldController.php
+
+use AyeAye\Api\Controller;
+
+class HelloWorldController extends Controller
+{
+    /**
+     * Our first command
+     * @param string $name Optional, defaults to 'Captain'
+     * @returns string
+     */
+    public function getAyeAyeEndpoint($name = 'Captain')
+    {
+        return "Aye Aye $name";
+    }
+}
+```
+
+To use the controller we'll need an entry point into our program. To this end, let's make an `index.php`
+
+```php
+<?php
+// index.php
+
+require_once 'vendor/autoload.php';      // Require the autoloader provided by Composer
+require_once 'HelloWorldController.php'; // Require our Hello World file
+
+$initialController = new HelloWorldController(); // Instantiating our controller
+$api = new \AyeAye\Api\Api($initialController);  // Instantiate the API, telling it which controller to start with
+
+$api->go()->respond();
+```
+
+We can try this out with PHP's built in server
+
+```bash
+$ php -S localhost:8000 index.php &        # Run the internal web server in the background using index.php
+
+$ curl localhost:8000/aye-aye              # Get the default response from our end point
+
+$ curl localhost:8000/hello?name=Aye%20Aye # Override the default name on our end point
+
+$ curl localhost:8000                      # See the documentation for our initial controller
+
+$ fg                                       # Bring the server back into the foreground
+^C                                         # Stop the server with Ctrl + C
+```
+
+Note: you should never use the built in server for production
