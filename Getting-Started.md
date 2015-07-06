@@ -88,18 +88,18 @@ Let's have a closer look at that final response from the api that included our d
 
 ```json
 {
-  "data":{
-    "controllers":[
+  "data": {
+    "controllers": [
             
     ],
-    "endpoints":{
-      "get":{
-        "aye-aye":{
-          "description":"Our first command",
-          "parameters":{
-            "name":{
-              "type":"string",
-              "description":"Optional, defaults to 'Captain'"
+    "endpoints": {
+      "get": {
+        "aye-aye": {
+          "description": "Our first command",
+          "parameters": {
+            "name": {
+              "type":        "string",
+              "description": "Optional, defaults to 'Captain'"
             }
           }
         }
