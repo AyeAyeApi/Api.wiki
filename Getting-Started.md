@@ -36,8 +36,7 @@ Aye Aye works through a tree of controllers. You start with an initial controlle
 We'll start by creating a file called `HelloWorldController.php`
 
 ```php
-<?php
-// HelloWorldController.php
+<?php   // HelloWorldController.php
 
 use AyeAye\Api\Controller;
 
@@ -58,8 +57,7 @@ class HelloWorldController extends Controller
 To use the controller we'll need an entry point into our program. To this end, let's make an `index.php`
 
 ```php
-<?php
-// index.php
+<?php   // index.php
 
 require_once 'vendor/autoload.php';      // Require the autoloader provided by Composer
 require_once 'HelloWorldController.php'; // Require our Hello World file
@@ -90,24 +88,24 @@ Let's have a closer look at that final response from the api that included our d
 
 ```json
 {
-    "data":{
-        "controllers":[
+  "data":{
+    "controllers":[
             
-        ],
-        "endpoints":{
-            "get":{
-                "aye-aye":{
-                    "description":"Our first command",
-                    "parameters":{
-                        "name":{
-                            "type":"string",
-                            "description":"Optional, defaults to 'Captain'"
-                        }
-                    }
-                }
+    ],
+    "endpoints":{
+      "get":{
+        "aye-aye":{
+          "description":"Our first command",
+          "parameters":{
+            "name":{
+              "type":"string",
+              "description":"Optional, defaults to 'Captain'"
             }
+          }
         }
+      }
     }
+  }
 }
 ```
 
