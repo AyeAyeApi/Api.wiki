@@ -1,6 +1,6 @@
-[Introduction](https://github.com/AyeAyeApi/Api/wiki/Introduction)
-* [What is Aye Aye Api?](https://github.com/AyeAyeApi/Api/wiki/Introduction#what-is-aye-aye-api)
-* [How can Aye Aye help you?](https://github.com/AyeAyeApi/Api/wiki/Introduction#how-can-aye-aye-help-you)
+[Introduction](https://github.com/AyeAyeApi/Api/wiki)
+* [What is Aye Aye Api?](https://github.com/AyeAyeApi/Api/wiki#what-is-aye-aye-api)
+* [How can Aye Aye help you?](https://github.com/AyeAyeApi/Api/wiki#how-can-aye-aye-help-you)
 
 [Getting started](https://github.com/AyeAyeApi/Api/wiki/Getting-Started)
 * [Pre-requisites](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#pre-requisites)
