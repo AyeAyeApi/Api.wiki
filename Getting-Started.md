@@ -69,16 +69,15 @@ $api->go()->respond();
 We can try this out with PHP's built in server
 
 ```bash
-$ php -S localhost:8000 index.php &        # Run the internal web server in the background using index.php
-
-$ curl localhost:8000/aye-aye              # Get the default response from our end point
-
-$ curl localhost:8000/hello?name=Aye%20Aye # Override the default name on our end point
-
-$ curl localhost:8000                      # See the documentation for our initial controller
-
-$ fg                                       # Bring the server back into the foreground
-^C                                         # Stop the server with Ctrl + C
+$ php -S localhost:8000 index.php &   # Run the internal web server in the background using index.php
+$ curl localhost:8000/aye-aye         # Get the default response from our end point
+# {"data":"Aye Aye Captain"}
+$ curl localhost:8000/hello?name=Sexy # Override the default name on our end point
+# {"data":"Aye Aye Sexy"}
+$ curl localhost:8000                 # See the documentation for our initial controller
+# {"data":{"controllers":[],"endpoints":{"get":{"aye-aye":{"description":"Our first command","parameters":{"name":{"type":"string","description":"Optional, defaults to 'Captain'"}}}}}}}
+$ fg                                  # Bring the server back into the foreground
+^C                                    # Stop the server with Ctrl + C
 ```
 
 Note: you should never use the built in server for production
