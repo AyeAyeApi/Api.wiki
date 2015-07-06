@@ -80,4 +80,35 @@ $ fg                                  # Bring the server back into the foregroun
 ^C                                    # Stop the server with Ctrl + C
 ```
 
-Note: you should never use the built in server for production
+> Note: you should never use PHP's built in server for production
+
+Let's have a closer look at that final response from the api that included our documentation:
+
+```json
+{
+    "data":{
+        "controllers":[
+            
+        ],
+        "endpoints":{
+            "get":{
+                "aye-aye":{
+                    "description":"Our first command",
+                    "parameters":{
+                        "name":{
+                            "type":"string",
+                            "description":"Optional, defaults to 'Captain'"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+This is Aye Aye's self documentation. Aye Aye uses Reflection to analyse your controllers, identify endpoints and controllers, and read the comments you wrote to describe how they work to your end users.
+
+> Note: Currently, there is no way to prevent or override this functionality so be careful what you write here. This is planned for a future release, after version 1.0.0.
+
+Notice that Aye Aye broke down the name of your endpoint, removing the HTTP verb `get` from the beginning, and the `Endpoint` identifier from the end. It then lowercases, and hyphenates the remaining name to create the `aye-aye` endpoint.
