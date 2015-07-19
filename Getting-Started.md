@@ -31,7 +31,8 @@ If you've already started a composer project and want to add Aye Aye to it, then
 
 ## Hello World
 
-Aye Aye works through a tree of controllers. You start with an initial controller, and this may branch to further controllers, or it might have endpoints (or both). This example uses a single controller with a single endpoint.
+Aye Aye works through a tree of controllers. You start with an initial controller, and this may branch to further 
+controllers, or it might have endpoints (or both). This example uses a single controller with a single endpoint.
 
 We'll start by creating a file called `HelloWorldController.php`
 
@@ -109,8 +110,12 @@ Let's have a closer look at that final response from the api that included our d
 }
 ```
 
-This is Aye Aye's self documentation. Aye Aye uses Reflection to analyse your controllers, identify endpoints and controllers, and read the comments you wrote to describe how they work to your end users.
+This is Aye Aye's self documentation. Aye Aye uses Reflection to analyse your controllers, identify endpoints and 
+controllers, and read the comments you wrote to describe how they work to your end users.
 
-> Note: Currently, there is no way to prevent or override this functionality so be careful what you write here. This is planned for a future release, after version 1.0.0.
+> Note: Currently, there is no way to prevent or override this functionality so be careful what you write here. This is 
+planned for a future release, after version 1.0.0.
 
-Notice that Aye Aye broke down the name of your endpoint, removing the HTTP verb `get` from the beginning, and the `Endpoint` identifier from the end. It then lowercases, and hyphenates the remaining name to create the `aye-aye` endpoint.
+Notice that Aye Aye broke down the name of your endpoint, removing the HTTP verb `get` from the beginning, and the
+`Endpoint` identifier from the end. It then lowercases, and hyphenates the remaining name to create the `aye-aye`
+endpoint.
