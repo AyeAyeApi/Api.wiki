@@ -11,7 +11,31 @@
 
 Controllers serve two functions.
  
-  1. To provide endpoints. These are 
+  1. To provide endpoints.
+  2. To route to other controllers.
+  
+### Endpoints
+
+Endpoints are the bread an butter of an api, they provide the functionality. In Aye Aye, endpoints are specially named
+methods inside controllers. The naming convention works like this `[verb][Name]Endpoint`.
+
+  1. The `[verb]` is an HTTP verb or method. For example `get` and `post` are valid verbs. These are written in lower 
+     case.
+  2. The `[Name]` is the name of your endpoint as it will appear in the url. The is must start with a capital letter
+     and if the endpoint is multiple words that you'd like to separate, then each new word should be capitalised.
+  3. The word `Endpoint` is added to the end to tell Aye Aye that this is an endpoint, and not some other type of
+     method, you do not want visible and accessible to the outside world.
+
+> Example
+
+```php
+public function getHelloWorldEndpoint(...) {
+   ...
+}
+```
+
+In the example above, we have created an endpoint called HelloWorld. It uses the `get` verb, so you can access it by
+sending a `get` request to `/hello-world`. Notice the casing of the name caused the url to break into a readable
 
 ## Exceptions
 
