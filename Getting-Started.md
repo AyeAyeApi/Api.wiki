@@ -19,20 +19,20 @@ Aye Aye currently only supports installation through composer. You can start a n
 
 ```bash
 php -r "readfile('https://getcomposer.org/installer');" | php # Install composer to the current directory
-./composer.phar init --require="ayeaye/api ^1.0.0@beta" -n    # Create composer.json and require AyeAye/Api
+./composer.phar init --require="ayeaye/api ^1.0.0@rc" -n      # Create composer.json and require AyeAye/Api
 ./composer.phar install                                       # Install dependencies
 ```
 
 If you've already started a composer project and want to add Aye Aye to it, then you can add it like this:
 
 ```bash
-./composer.phar require "ayeaye/api ^1.0.0@beta"
+./composer.phar require "ayeaye/api ^1.0.0@rc"
 ```
 
 ## Hello World
 
 Aye Aye works through a tree of controllers. You start with an initial controller, and this may branch to further 
-controllers, or it might have endpoints (or both). This example uses a single controller with a single endpoint.
+controllers, or it might have endpoints, or both. This example uses a single controller with a single endpoint.
 
 We'll start by creating a file called `HelloWorldController.php`
 
