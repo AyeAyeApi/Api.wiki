@@ -1,7 +1,5 @@
 # Core Documentation
 
-> Incomplete
-
 1. [Controllers](#controllers)
 2. [Endpoints](#endpoints)
 3. [Formatting](#formatting)
@@ -131,6 +129,72 @@ provide more control over what gets returned. The best way to work with this is 
 `\AyeAye\Formatter\Serializable` interface, or PHP's own `\JsonSerializable`, which Aye Aye will handle automatically.
 Alternatively, you can return a pre-constructed array. Failing that Aye Aye will still try to create an array from
 publicly accessible parameters, but results may vary.
+
+## Self Documentation
+
+Let's be honest, as developers, one of the worst parts of our job is writing documentation, but explaining how an API
+works is also incredibly important. Luckily Aye Aye will even help you out with this, using a Documenter class. 
+
+Assuming you document your code using PhpDoc / PSR-5 anyway, the default Documenter can read what you've written about
+an endpoint method and display it to the consumer. When a consumer hit's any controller (for example, your initial
+controller that they will see if they visit the root of your API), Aye Aye will tell them the Controllers and Endpoints
+available from there. Endpoints will additionally be documented with a Summary, Description, the names, types and
+explainations of each variable, and the return type.
+
+##### Example
+
+```php
+class InitialController extends Controller
+{
+    /**
+     * Returns a reference to this class
+     */
+     public function recursiveController()
+     {
+         return $this;
+     }
+     
+     /**
+      * Introduce yourself to the Api.
+      * This method will greet new users.
+      * @param string $iAm Tell the Api who you are
+      * @return string
+      */
+     public function getIAmEndpoint($iAm = 'Captain')
+     {
+         return "Hello $iAm";
+     }
+}
+```
+
+Aye Aye will automatically respond with the following documentation (assuming Json is requested or the default)
+
+```json
+{
+  "data": {
+    "controllers": [
+      "recursive"
+    ],
+    "endpoints": {
+      "get": {
+        "iam": {
+          "summary": "Introduce yourself to the Api.",
+          "description": "This method will greet new users.",
+          "parameters": {
+            "iAm": {
+              "type": "string",
+              "description": "Tell the Api who you are"
+            }
+          },
+          "returnType": [
+            "string"
+          ]
+        }
+      }
+    }
+  }
+}
+```
 
 ## Exceptions
 
