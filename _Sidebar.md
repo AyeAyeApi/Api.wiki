@@ -8,9 +8,11 @@
 * [Hello World](https://github.com/AyeAyeApi/Api/wiki/Getting-Started#hello-world)
 
 [Core documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation)
-* [Controllers](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation)
-* [Self Documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation)
-* [Formatters](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation)
-* [Exceptions](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation)
+
+* [Controllers](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#controllers)
+* [Endpoints](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#endpoints)
+* [Formatting](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#formatting)
+* [Self Documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#self-documentation)
+* [Exceptions](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#exceptions)
 
 [Best practices](https://github.com/AyeAyeApi/Api/wiki/Best-Practices)

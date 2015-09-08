@@ -3,18 +3,19 @@
 > Incomplete
 
 1. [Controllers](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#controllers)
-2. [Self Documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#self-documentation)
-3. [Formatters](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#formatters)
-4. [Exceptions](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#exceptions)
+2. [Endpoints](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#endpoints)
+3. [Formatting](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#formatting)
+4. [Self Documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#self-documentation)
+5. [Exceptions](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#exceptions)
 
 ## Controllers
 
-Controllers serve two functions.
+Controllers are classes that serve two functions.
  
   1. To provide endpoints.
   2. To route to other controllers.
   
-### Endpoints
+### Endpoint methods
 
 Endpoints are the bread an butter of an api, they provide the functionality. In Aye Aye, endpoints are specially named
 methods inside controllers. The naming convention works like this `[verb][Name]Endpoint`.
@@ -28,7 +29,7 @@ methods inside controllers. The naming convention works like this `[verb][Name]E
      
 Endpoint methods should return the data you want the user to receive.
 
-> Example
+##### Example
 
 ```php
 public function getHelloWorldEndpoint(...) {
@@ -37,9 +38,10 @@ public function getHelloWorldEndpoint(...) {
 ```
 
 In the example above, we have created an endpoint called HelloWorld. It uses the `get` verb, so you can access it by
-sending a `get` request to `/hello-world`. Notice the casing of the name caused the url to break into a readable
+sending a `get` request to `/hello-world`. Notice the casing of the name caused the url to break into a more readable
+structure. Endpoints are discussed further [below](#endpoints)
 
-### Controllers
+### Controller methods
 
 Aye Aye uses a single controller as a starting point, all other controllers must be accessible via that controller. We
 do this by adding methods that using the following naming convention `[name]Controller`.
@@ -51,7 +53,7 @@ do this by adding methods that using the following naming convention `[name]Cont
      
 Controller methods **must** return an instance of another controller.
 
-> Example
+##### Example
 
 ```php
 public function fooBarController() {
@@ -60,6 +62,75 @@ public function fooBarController() {
 ```
 
 This example will allow access to the FooBar Controllers endpoints and sub controllers via the url `/foo-bar`.
+
+## Endpoints
+
+When writing an API, endpoints are where you should be spending most of your time. As discussed [above]
+(#endpoint-methods), endpoints in Aye Aye are specially named methods inside Controller classes, however Aye Aye also
+recognises the parameters you declare the endpoint to take, and will do it's best to populate them.
+
+When you want to give an API information, how do you do that? This can depend a lot on the type of request. For example
+a `POST` request from a form will be sent as a query string in the body of the request. If you make an ajax call
+however, you could send a json encoded body. `GET` requests conversely, are not supposed to contain bodies at all, so
+information might arrive as a query string after the url, or it might be part of the url itself. And sometimes, 
+depending on the standard you're abiding by, it might be more appropriate to send data in the HTTP Header. So already 
+we have data in 3 or 4 different locations, in multiple formats. Luckily, with Aye Aye, you don't have to worry about
+that.
+
+Aye Aye takes the following philosophy: "If I can see a parameter called "user_id" does it matter if it's in the url,
+body or header?". Probably not. Does it matter if it's `user_id`, `user-id` or `userId`. Again, probably not. Finally,
+in the case of the body, does it matter if it's a query string, and xml document or a json encoded object... You get 
+the idea.
+
+So Aye Aye abstracts all of that for you. When you create an endpoint, simply tell Aye Aye what data you expect want to
+receive by giving the method a list of parameters.
+
+##### Example
+
+```php
+public function getHelloWorldEndpoint($name = 'World') {
+    return "Hello $name";
+}
+```
+
+In the example above we've created an endpoint called `/hello-world` which we can give a parameter `name`. If we
+don't provide `name` in the request, it will be default to `'World'`. The parameter can be passed in a query string at
+the end of the url, a header, or the body. It doesn't matter. 
+
+As with method names above, Aye Aye will also accept a wide range of variations in parameter names to make it as easy
+as possible for you to get the information you need. Note: if a default parameter isn't provided, `null` is used rather
+than allowing the method to fail entirely.
+
+## Formatting
+
+Aye Aye likes to return information to end users as an object, the format of which is decided on primarily by the
+consumer. To facilitate this, there is always a response object that contains a `data` property. In our previous
+example, we might expect to see something like this:
+
+```json
+{
+    "data" : "Hello World"
+}
+```
+
+or, if the consumer prefers XML:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<response>
+    <data>Hellow World</data>
+</response>
+```
+
+Formatting is not handled by the controller itself, but is managed through the Formatters and FormatFactory provided
+by the [Formatters Library](https://github.com/AyeAyeApi/Formatters), however it is important to have a basic
+understanding of how they opperate on the data you return.
+
+Simply, they will try to turn non-scalar values into arrays before returning the data. They do this in part to help
+provide more control over what gets returned. The best way to work with this is by implementing either the 
+`\AyeAye\Formatter\Serializable` interface, or PHP's own `\JsonSerializable`, which Aye Aye will handle automatically.
+Alternatively, you can return a pre-constructed array. Failing that Aye Aye will still try to create an array from
+publicly accessible parameters, but results may vary.
 
 ## Exceptions
 
@@ -74,7 +145,7 @@ public function __construct($publicMessage = '', $code = 500, $systemMessage = '
 The important thing to note here is that the first message is now public. This message can be used to inform the 
 user of what went wrong. The code defaults to 500, which will be translated to an Internal Server Error.
 
-> Example
+##### Example
 
 ```php
 // use \AyeAye\Api\Exception;
