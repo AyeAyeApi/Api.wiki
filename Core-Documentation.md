@@ -2,11 +2,11 @@
 
 > Incomplete
 
-1. [Controllers](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#controllers)
-2. [Endpoints](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#endpoints)
-3. [Formatting](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#formatting)
-4. [Self Documentation](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#self-documentation)
-5. [Exceptions](https://github.com/AyeAyeApi/Api/wiki/Core-Documentation#exceptions)
+1. [Controllers](#controllers)
+2. [Endpoints](#endpoints)
+3. [Formatting](#formatting)
+4. [Self Documentation](#self-documentation)
+5. [Exceptions](#exceptions)
 
 ## Controllers
 
