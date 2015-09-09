@@ -37,3 +37,53 @@ In this example, `$username` which we're ok returning to unknown consumers is gi
 important to note that serializing is done recursively. This prevents you from accidentally leaking `$passwordHash` by
 making `User` a property of another object that gets returned. However, this does make large, deep objects slower to
 format, and can error out if it's caught in a recursion.
+
+## Deserialize
+
+Similar to telling Aye Aye how to serialise your data, you can also tell it how to deserialize it. Imagine you want to
+get a whole lot of data about a `User` or other object from a consumer. You could ask for each parameter individually,
+or you could ask for a user object, and implement the Deserializable interface.
+
+```php
+use \AyeAye\Formatter\Deserializable;
+
+class User implements Deserializable
+{
+    protected $username;
+    
+    protected $passwordHash;
+    
+    public function getUsername()
+    {
+        return $username;
+    }
+    
+    public static function ayeAyeDeserialize(array $data = [])
+    {
+        $user = new static();
+        if(array_key_exists('username', $data)) {
+            $user->username = $data['username'];
+        }
+        return $user;
+    }
+}
+```
+
+Now you can tell the user to send you a user object instead:
+
+```php
+public function postUserEndpoint(User $user)
+{
+    return $user->getUsername();
+}
+```
+
+Which will work if there is a user array or user object in the request:
+
+```json
+{
+    "user" : {
+        "username" : "Alice"
+    }
+}
+```
