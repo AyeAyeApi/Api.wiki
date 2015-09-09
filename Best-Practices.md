@@ -87,3 +87,36 @@ Which will work if there is a user array or user object in the request:
     }
 }
 ```
+
+## Generators
+
+As you will have noticed, Aye Aye always puts whatever you return from endpoints into a the data property of a response
+object. This ay not always be what you want, or you may want to add additional properties when using constraints like
+[HATEOAS](https://en.wikipedia.org/wiki/HATEOAS).
+
+In this case you can make your endpoint a generator instead of a method. Generators allow you to return multiple times
+from a single method, they can return tuples that behave like array keys, and they will only run up to the next value
+before returning meaning you can restrict how much work they do.
+
+When using this method to send data that is in addition to what was asked for, it is a best practice to return the
+desired data first.
+
+##### Example
+
+```php
+public function getActiveUsers()
+{
+    yield $this->getUserHelper()->getUsersWhere(['active' => 1]);    // First we yield the actual data
+    yield 'links' => $this->getNavigationHelper()->userNavigation(); // Then we get additional helpful information
+}
+```
+
+Not only does this add `links` to the base response object alongside `data` which will be where our active users are,
+but because we used a generator, if we need to use `getActiveUsers()` elsewhere within our service for consistency, we
+do not need to run the potentially expensive part of the generator that gets our navigation information. 
+
+> **A note by the author:**  
+> Despite its use in the example above, it's probably best to avoid HATEOAS. It's something of an an anti pattern, one 
+> that Aye Aye tries to solve. HATEOAS explains how the API works by returning documentation along with the data the
+> consumer actually asked for. Aye Aye explains how the API works by documenting endpoints in separate calls directly
+> to the controllers.
