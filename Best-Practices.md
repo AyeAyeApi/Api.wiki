@@ -120,3 +120,49 @@ do not need to run the potentially expensive part of the generator that gets our
 > that Aye Aye tries to solve. HATEOAS explains how the API works by returning documentation along with the data the
 > consumer actually asked for. Aye Aye explains how the API works by documenting endpoints in separate calls directly
 > to the controllers.
+
+## Helpers
+
+In the exaple above, you will notice that to get the users, we first used the `getUserHelper()` method, and to get
+navigation information we used `getNavigationHelper()`. Doing this allows us to separate out responsibilities into 
+replaceable classes. Our controllers should need to know whether `Users` come from a database, or a file, if they use
+a ORM package such as doctrine. This UserHelper can be reused in other classes and easily replaced later if necessary.
+
+##### Example
+
+```php
+class UserHelper
+{
+   ...
+}
+```
+
+```php
+trait HasUserHelper
+{
+
+    private $helper;
+    
+    protected getUserHelper() {
+        if(!$this->helper) {
+            $this->helper = new UserHelper();
+        }
+    }
+
+    protected setUserHelper(UserHelper $helper) {
+        $this->helper = $helper;
+    }
+}
+```
+
+```php
+class User extends Controller
+{
+    use HasUserHelper;
+    
+    ...
+}
+```
+
+Using this trait as an intermediary allows us to not only change the entire user helper class later, but we can use it
+to easily insert a mock object for unit testing.
